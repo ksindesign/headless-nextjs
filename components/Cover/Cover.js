@@ -8,6 +8,8 @@ export const Cover = ({ children, background }) => {
         alt="Cover"
         className="mix-blend-soft-light object-cover"
         fill
+        sizes="100vw"
+        property
       />
       <div className="max-w-5xl z-10">{children}</div>
     </div>

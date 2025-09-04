@@ -1,4 +1,6 @@
-import { useRouter } from "next/router";
+"use client";
+
+import { useRouter, usePathname } from "next/navigation";
 import { Results } from "components/Results";
 import { useEffect, useState } from "react";
 import { Pagination } from "./Pagination";
@@ -10,17 +12,26 @@ export const PropertySearch = () => {
   const [totalResults, setTotalResults] = useState(0);
   const pageSize = 3;
   const router = useRouter();
+  const pathname = usePathname();
+  const windowLocationSearch = window.location.search;
 
   const search = async () => {
-    const { page, minPrice, maxPrice, petFriendly, hasParking } =
-      queryString.parse(window.location.search); // return ?page={}...
+    let { page, minPrice, maxPrice, petFriendly, hasParking } =
+      queryString.parse(windowLocationSearch); // return ?page={}...
+
     const filters = {};
     if (minPrice) {
       filters.minPrice = parseInt(minPrice);
+    } else {
+      minPrice = null;
     }
+
     if (maxPrice) {
       filters.maxPrice = parseInt(maxPrice);
+    } else {
+      maxPrice = null;
     }
+
     if (hasParking === "true") {
       filters.hasParking = true;
     }
@@ -43,28 +54,18 @@ export const PropertySearch = () => {
   };
 
   const handleRageClick = async (pageNamer) => {
-    const { petFriendly, hasParking, minPrice, maxPrice } = queryString.parse(
+    let { petFriendly, hasParking, minPrice, maxPrice } = queryString.parse(
       window.location.search
     );
 
-    await router.push(
-      `${router.query.slug.join("/")}?page=${pageNamer}&petFriendly=${
+    router.push(
+      `${pathname}?page=${pageNamer}&petFriendly=${
         petFriendly === "true"
       }&hasParking=${
         hasParking === "true"
-      }&minPrice=${minPrice}&maxPrice=${maxPrice}`,
-      null,
-      {
-        shallow: true, // component would not re-run after updated
-      }
+      }&minPrice=${minPrice}&maxPrice=${maxPrice}`
     );
-
-    search();
   };
-
-  useEffect(() => {
-    search();
-  }, []);
 
   const handleSearch = async ({
     petFriendly,
@@ -74,18 +75,14 @@ export const PropertySearch = () => {
   }) => {
     // update our browser url
     //search
-    await router.push(
-      `${router.query.slug.join(
-        "/"
-      )}?page=1&petFriendly=${!!petFriendly}&hasParking=${!!hasParking}&minPrice=${minPrice}&maxPrice=${maxPrice}`,
-      null,
-      {
-        shallow: true, // component would not re-run after updated
-      }
+    router.push(
+      `${pathname}?page=1&petFriendly=${!!petFriendly}&hasParking=${!!hasParking}&minPrice=${minPrice}&maxPrice=${maxPrice}`
     );
-    search();
-    console.log("FILTERS: ", petFriendly, hasParking, minPrice, maxPrice);
   };
+
+  useEffect(() => {
+    search();
+  }, [search]);
 
   return (
     <div className="flex flex-col justify-center h-[100vh]">

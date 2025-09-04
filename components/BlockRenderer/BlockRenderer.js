@@ -157,8 +157,8 @@ export const BlockRenderer = ({ blocks }) => {
             key={block.id}
             src={block.attributes.url}
             alt={block.attributes?.alt || ""}
-            width={block.attributes?.width}
-            height={block.attributes?.height}
+            fill
+            priority
           />
         );
       }

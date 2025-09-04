@@ -26,13 +26,14 @@ export const PropertyCard = ({
         href={destination}
         className="border-2 border-slate-300 h-[420px] p-5 block bg-slate-100 hover:bg-slate-300"
       >
-        <div className="img-container flex w-full h-[200px] overflow-hidden">
+        <div className="img-container flex w-full h-[200px] overflow-hidden relative">
           <Image
             src={image}
-            height="200"
-            width="300"
+            fill
+            sizes="300px"
             className="object-cover"
             alt={alt ? alt : ""}
+            priority
           />
         </div>
         <div className="mt-3 text-lg font-bold">{title}</div>
